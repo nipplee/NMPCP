@@ -1,0 +1,315 @@
+................Exp 1.1:Program to find largest number
+numbers = [12,45,34,18,9]
+
+print("Largest element is:",max(numbers))
+
+................Exp 1.2:to find square and cube of number
+def square_cube(n):
+    square = n*n
+    cube = n*n*n
+    print("Square of",n,"is:",square)
+    print("Cube of",n,"is:",cube)
+num = int(input("Enter a number:"))
+square_cube(num)
+
+.................Exp 1.3:sum of n numbers
+n = int(input("enter n:"))
+print("sum =",n*(n+1)//2)
+
+.................Exp 1.4:check whether no is positive negative or zero
+
+num = int(input("enter a number:"))
+
+if num > 0:
+    print("number is positive")
+elif num < 0:
+    print("number is negative")
+else:
+    print("number is zero")
+
+..................Exp1.5:convert temp from celcius to farenheit
+c = float(input("enter Celsius:"))
+print("Fahrenheit:",(c*9/5)+32)
+
+Exp1.6:take name as input and print welcome
+name = input("enter your name:")
+print("welcome",name)
+    
+Exp1.7:calculate power=vxi
+v = float(input("enter voltage:"))
+i = float(input("enter current:"))
+print("power =",v*i)
+
+Exp1.8:inverted right angled triangle
+for i in range(5,0,-1):
+    print("*"*i)
+    
+Exp1.9:number tree
+for i in range(1,6):
+    for j in range(1,1+i):
+        print(j,end="")
+    print()
+
+Exp1.10:right angled star tree
+for i in range(1,4):
+    print("*"*i)
+
+Exp1.11:array with undefined size
+arr = []
+n = int(input("enter number of elements:"))
+for i in range(n):
+    element = int(input("enter element{i+1}:"))
+    arr.append(element)
+print("elements in the array are:")
+print(arr)
+
+................Exp2:Compute and plot truncation and roundoff error
+#computation and plotting of truncation and round-off errors
+import math
+import numpy as np
+import matplotlib.pyplot as plt
+
+x = int(input("Enter the value of x\t"))
+true_value = math.exp(x)
+truncation_error = []
+roundoff_error = []
+
+n = int(input("Enter the number of terms\t"))
+terms = np.arange(1, n+1)
+approx_value = 0
+for i in terms:
+    approx_value += (x ** (i - 1)) / math.factorial(i - 1)
+    abs_error = abs(true_value - approx_value)
+    truncation_error.append(abs_error)
+    roundapprox = round(approx_value, 4)
+    rounderror = abs(approx_value - roundapprox)
+    roundoff_error.append(rounderror)
+print(terms)
+print(true_value)
+print(truncation_error)
+print(roundoff_error)
+
+plt.figure()
+plt.plot(terms, truncation_error, marker='o', label="truncation error")
+plt.plot(terms, roundoff_error, marker='s', label="roundoff error")
+plt.xlabel("number of terms")
+plt.ylabel("error")
+plt.title("Truncation and round off error")
+plt.legend()
+plt.grid(True)
+plt.show()
+
+..................Exp3:root finding methods
+# To find root finding methods and compare 
+import numpy as np
+import sympy as sp 
+
+a = float(input("Enter the 1st value of interval:\t"))
+b = float(input("Enter the 2nd value of interval:\t"))
+
+n = int(input("Enter no. of Iterations"))
+
+
+def f(x):
+    return (x**3-5+1)
+def df(x):
+    return(3*x**2-5)
+    
+x0=a
+x1=b
+x0nr=(a+b)/2
+    
+#bisection method 
+print("Bisection Method")
+for i in range(1,n+1):
+    print("Applying %d iteration"%i)
+    m = (a+b)/2
+    if(f(a)*f(m)<0):
+        b = m
+    else:
+        a = m
+        print("The New Interval is [%f,%f]"%(a,b))
+        
+#Regula Falsi method
+print("Regula Falsi Method")
+for i in range(1,n+1):
+    print("Applying %d iteration"%i)
+    x2=x1-(((x1-x0)/(f(x1)-f(x0)))*f(x1))
+    if(f(x0))*f(x2)<0:
+        x1=x2
+    else:
+        x0=x2
+    print("The new interval is[%f,%f]"%(x0,x1))
+    
+#Newton Raphson method
+print("Newton Raphson Method")
+for i in range(1,n+1):
+    x1nr=x0nr-((f(x0nr))/(df(x0nr)))
+    print("The next approximation of root is %f"%x1nr)
+    
+print("After %d iterations"%n)
+print("for Bisection Method root lies[%f,%f]"%(a,b))
+print("for Regula Falsi root lies between[%f,%f]"%(x0,x1))
+print("for Newton Raphson Method root is %f"%x1nr)
+
+.................Exp4:interpolate values from look up table lagranges
+import numpy as np 
+import matplotlib.pyplot as plt 
+n = int(input("Enter the number of observations\t"))
+x = np.array([0 for i in range (n)])
+y = np.array([0 for i in range(n)])
+for i in range(n):
+     print("Enter the value of x%d"%i) 
+     x[i] = float(input())
+     print("Enter the value of y%d"%i)
+     
+xp = float(input("Enter the value of x for which y is to be calculate"))
+
+def lagrange(x,y,xp):
+    yp = 0
+    
+    for i in range(n):
+        term = y[i]
+        for j in range(n):
+            if j != i:
+                term *= (xp - x[j] / (x[i] - x[j]))
+        yp += term
+        
+    return yp
+yp = lagrange(x,y,xp)
+print("Interpolated value of x =", xp, "is y=", yp)
+#Plotting
+plt.figure()
+plt.plot(x,y,'o-',label='Lookup Table Date')
+plt.plot(xp,yp,'r*',markersize=10, label='Interpolated Point')
+plt.xlabel('x')
+plt.ylabel('y')
+plt.title("Lagrange interpolation from Lookup Table")
+plt.legend()
+plt.grid(True)
+plt.show()
+
+....................Exp 5:linear equation derived from mesh analysis
+import sympy as sp 
+def I1(x,y,z):
+    return((7 - (4 * y)) / 3)
+    
+def I2(x,y,z):
+    return((2 + (3 * x)+(5 * z)) / 11)
+
+def I3(x,y,z):
+    return((-28 + (6 * x) - (6 * y)) / 11)
+    
+n = int(input("Enter number of iteration:\t"))
+x0 = float(input("Enter the initial value of x:\t"))
+y0 = float(input("Enter the initial value of y:\t"))
+z0 = float(input("Enter the initial value of z:\t"))
+
+for i in range(n):
+    print("Performing %d Iteration"%(i+1))
+    I1_1 = I1(x0, y0, z0)
+    I2_1 = I2(x0, y0, z0)
+    I3_1 = I3(x0, y0, z0)
+    print("the value of I1: %f", I1_1)
+    print("the value of I2: %f", I2_1)
+    print("the value of I3: %f", I3_1)
+    x0 = I1_1
+    y0 = I2_1
+    z0 = I3_1
+print("The program ended!")
+
+..................Exp6:calculate voltage and cureent using simpsons 1/3rd rule
+import sympy as sp 
+def I1(x,y,z):
+    return((7 - (4 * y)) / 3)
+    
+def I2(x,y,z):
+    return((2 + (3 * x)+(5 * z)) / 11)
+
+def I3(x,y,z):
+    return((-28 + (6 * x) - (6 * y)) / 11)
+    
+n = int(input("Enter number of iteration:\t"))
+x0 = float(input("Enter the initial value of x:\t"))
+y0 = float(input("Enter the initial value of y:\t"))
+z0 = float(input("Enter the initial value of z:\t"))
+
+for i in range(n):
+    print("Performing %d Iteration"%(i+1))
+    I1_1 = I1(x0, y0, z0)
+    I2_1 = I2(x0, y0, z0)
+    I3_1 = I3(x0, y0, z0)
+    print("the value of I1: %f", I1_1)
+    print("the value of I2: %f", I2_1)
+    print("the value of I3: %f", I3_1)
+    x0 = I1_1
+    y0 = I2_1
+    z0 = I3_1
+print("The program ended!")
+
+.....................Exp7:simulate RL Circuit using RK4 Method
+#Program for 4th order RK method
+
+def f(t,i):
+    return(20 - 5*i)
+
+t0 = float(input("Enter initial value of time t\t"))
+i0 = float(input("Enter initial value of current i\t"))
+h = float(input("Enter step size\t"))
+
+t = float(input("Enter the value of time for which current to be calculated\t"))
+
+n = int((t-t0) / h)
+
+for i in range(1, n+1):
+    k1 = h * f(t0,i0)
+    k2 = h * f(t0 + (h/2), i0 +(k1/2))
+    k3 = h * f(t0 + (h/2), i0+(k2/2))
+    k4 = h * f(t0 + h, i0 +k3)
+    k = (1/6)*(k1 +(k2 * 2) + (k3 * 2) + k4)
+    
+    t1 = t0 + h
+    i1 = i0 +k
+    print("Applying %d steps of 4th order RK Method"%i)
+    print("The value of Current at time = %f is %f"%(t1,i1))
+    
+    t0 = t1
+    i0 = i1
+print("Iteration Ended.")
+
+........................Exp8:Fit a curve to noisy voltage time data
+#Program for 4th order RK method
+
+def f(t,i):
+    return(20 - 5*i)
+
+t0 = float(input("Enter initial value of time t\t"))
+i0 = float(input("Enter initial value of current i\t"))
+h = float(input("Enter step size\t"))
+
+t = float(input("Enter the value of time for which current to be calculated\t"))
+
+n = int((t-t0) / h)
+
+for i in range(1, n+1):
+    k1 = h * f(t0,i0)
+    k2 = h * f(t0 + (h/2), i0 +(k1/2))
+    k3 = h * f(t0 + (h/2), i0+(k2/2))
+    k4 = h * f(t0 + h, i0 +k3)
+    k = (1/6)*(k1 +(k2 * 2) + (k3 * 2) + k4)
+    
+    t1 = t0 + h
+    i1 = i0 +k
+    print("Applying %d steps of 4th order RK Method"%i)
+    print("The value of Current at time = %f is %f"%(t1,i1))
+    
+    t0 = t1
+    i0 = i1
+print("Iteration Ended.")
+
+
+    
+
+
+
+
